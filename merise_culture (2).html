@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>MCD Merise — Les Lilas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f5f3ff;font-family:'Outfit',sans-serif;color:#2e1065;min-height:100vh;}
+
+header{
+  padding:18px 36px 14px;
+  border-bottom:2px solid #ddd6fe;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#ffffff 0%,#ede9fe 100%);
+  box-shadow:0 2px 12px rgba(124,58,237,0.08);
+}
+.logo-svg{width:90px;height:auto;flex-shrink:0;}
+.header-text h1{font-size:17px;font-weight:700;color:#4c1d95;letter-spacing:0.05em;}
+.header-text p{font-size:11px;color:#7c3aed;font-family:'IBM Plex Mono',monospace;margin-top:3px;}
+
+.legend-bar{
+  display:flex;gap:22px;padding:9px 36px;
+  border-bottom:1px solid #ddd6fe;
+  background:#ffffff;flex-wrap:wrap;
+}
+.leg{display:flex;align-items:center;gap:7px;font-size:11px;color:#6d28d9;}
+.lb-p {width:13px;height:13px;border-radius:2px;background:#faf5ff;border:2px solid #7c3aed;}
+.lb-b {width:13px;height:13px;border-radius:2px;background:#eff6ff;border:2px solid #3b82f6;}
+.lb-r {width:13px;height:13px;border-radius:2px;background:#fff1f2;border:2px solid #e11d48;}
+.ld  {width:13px;height:13px;background:#ffffff;border:2px solid #7c3aed;transform:rotate(45deg);flex-shrink:0;}
+.ll-p{width:22px;height:2px;background:#7c3aed;}
+.ll-d{width:22px;height:0;border-top:2px dashed #a78bfa;}
+
+.canvas{overflow:auto;padding:30px 36px;background:#f5f3ff;}
+svg{display:block;}
+
+/* entités connectées — fond blanc, bordure violet */
+.eb  {fill:#ffffff;}
+.eh  {fill:#7c3aed;}
+.ebr {fill:none;stroke:#7c3aed;stroke-width:1.5;}
+.tt  {font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;fill:#ffffff;letter-spacing:0.07em;text-transform:uppercase;}
+.div {stroke:#e9d5ff;stroke-width:1;}
+
+/* entités isolées — fond blanc, bordure bleu */
+.eb2  {fill:#ffffff;}
+.eh2  {fill:#3b82f6;}
+.ebr2 {fill:none;stroke:#3b82f6;stroke-width:1.5;}
+.tt2  {font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;fill:#ffffff;letter-spacing:0.07em;text-transform:uppercase;}
+.div2 {stroke:#dbeafe;stroke-width:1;}
+
+/* MAIRIE — fond blanc, bordure rose */
+.eh3  {fill:#e11d48;}
+.ebr3 {fill:none;stroke:#e11d48;stroke-width:2;}
+.tt3  {font-family:'Outfit',sans-serif;font-weight:700;font-size:11px;fill:#ffffff;letter-spacing:0.07em;text-transform:uppercase;}
+.div3 {stroke:#fecdd3;stroke-width:1;}
+
+.tpk  {font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#7c3aed;font-weight:600;}
+.tpk2 {font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#2563eb;font-weight:600;}
+.tpk3 {font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#e11d48;font-weight:600;}
+.tfk  {font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#d97706;font-style:italic;}
+.ta   {font-family:'IBM Plex Mono',monospace;font-size:10px;fill:#6d28d9;}
+
+/* losanges — fond blanc, bordure violet foncé, texte violet */
+.ad{fill:#ffffff;stroke:#4c1d95;stroke-width:1.5;}
+.al{font-family:'Outfit',sans-serif;font-size:8px;font-weight:700;fill:#4c1d95;letter-spacing:0.04em;text-transform:uppercase;}
+
+/* liens */
+.lp {stroke:#7c3aed;stroke-width:1.5;fill:none;}
+.lr {stroke:#e11d48;stroke-width:1.5;fill:none;stroke-dasharray:6,3;}
+.ld2{stroke:#a78bfa;stroke-width:1.5;fill:none;stroke-dasharray:5,4;}
+
+.card{font-family:'IBM Plex Mono',monospace;font-size:9px;fill:#6d28d9;}
+.slbl{font-family:'Outfit',sans-serif;font-size:8px;fill:#8b5cf6;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;}
+.grid{stroke:#e9d5ff;stroke-width:1;stroke-dasharray:3,8;}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="logo-svg" viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(30,38)">
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#7c3aed" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#9333ea" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#7c3aed" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#9333ea" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#7c3aed" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#9333ea" transform="rotate(225)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#7c3aed" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-13" rx="5" ry="9" fill="#9333ea" transform="rotate(315)"/>
+      <circle cx="0" cy="0" r="5" fill="#c084fc"/>
+    </g>
+    <text x="56" y="28" font-family="Outfit,sans-serif" font-weight="700" font-size="17" fill="#4c1d95" letter-spacing="1">LES</text>
+    <text x="56" y="48" font-family="Outfit,sans-serif" font-weight="700" font-size="17" fill="#7c3aed" letter-spacing="1">LILAS</text>
+    <line x1="56" y1="53" x2="148" y2="53" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="56" y="64" font-family="Outfit,sans-serif" font-size="7" fill="#a78bfa" letter-spacing="0.5">J'etais fleur, je suis cite</text>
+    <text x="56" y="74" font-family="IBM Plex Mono,monospace" font-size="7" fill="#c4b5fd">93260 · Seine-Saint-Denis</text>
+  </svg>
+  <div class="header-text">
+    <h1>Modele Conceptuel des Donnees — Merise</h1>
+    <p>Direction de l'Action Culturelle · Les Lilas · Est Ensemble</p>
+  </div>
+</header>
+
+<div class="legend-bar">
+  <div class="leg"><div class="lb-p"></div>Entite connectee</div>
+  <div class="leg"><div class="lb-b"></div>Entite isolee</div>
+  <div class="leg"><div class="lb-r"></div>MAIRIE (ajoutee)</div>
+  <div class="leg"><div class="ld"></div>Association</div>
+  <div class="leg"><div class="ll-p"></div>Lien fonctionnel</div>
+  <div class="leg"><div class="ll-d"></div>Lien implicite</div>
+  <div class="leg"><span style="font-family:monospace;font-size:11px;color:#7c3aed;font-weight:600"># PK</span>&nbsp;Cle primaire</div>
+  <div class="leg"><span style="font-family:monospace;font-size:11px;color:#d97706">FK</span>&nbsp;Cle etrangere</div>
+</div>
+
+<div class="canvas">
+<svg width="1700" height="1160" viewBox="0 0 1700 1160">
+
+<!-- fond blanc global -->
+<rect x="0" y="0" width="1700" height="1160" fill="#f5f3ff"/>
+
+<!-- zone isolées -->
+<rect x="1268" y="755" width="416" height="385" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text style="font-family:'Outfit';font-size:9.5px;fill:#2563eb;font-weight:700;letter-spacing:0.1em" x="1280" y="774">ENTITES ISOLEES — SANS ASSOCIATION ACTIVE</text>
+<line x1="1268" y1="778" x2="1684" y2="778" stroke="#bfdbfe" stroke-width="1"/>
+
+<!-- grille -->
+<line class="grid" x1="0"    y1="60" x2="1700" y2="60"/>
+<line class="grid" x1="310"  y1="60" x2="310"  y2="760"/>
+<line class="grid" x1="640"  y1="60" x2="640"  y2="760"/>
+<line class="grid" x1="960"  y1="60" x2="960"  y2="760"/>
+<line class="grid" x1="1260" y1="60" x2="1260" y2="760"/>
+
+<!-- colonnes -->
+<text style="font-family:'Outfit';font-size:9px;fill:#c4b5fd;font-weight:700;letter-spacing:0.12em;text-transform:uppercase" x="20"   y="54">Territoire</text>
+<text style="font-family:'Outfit';font-size:9px;fill:#c4b5fd;font-weight:700;letter-spacing:0.12em;text-transform:uppercase" x="328"  y="54">Infrastructure</text>
+<text style="font-family:'Outfit';font-size:9px;fill:#c4b5fd;font-weight:700;letter-spacing:0.12em;text-transform:uppercase" x="658"  y="54">Offre culturelle</text>
+<text style="font-family:'Outfit';font-size:9px;fill:#c4b5fd;font-weight:700;letter-spacing:0.12em;text-transform:uppercase" x="978"  y="54">Contenu</text>
+<text style="font-family:'Outfit';font-size:9px;fill:#c4b5fd;font-weight:700;letter-spacing:0.12em;text-transform:uppercase" x="1278" y="54">Acteurs</text>
+
+<!-- ════════ RANGEE 1 y=75 ════════ -->
+
+<!-- LES_LILAS -->
+<g transform="translate(18,75)">
+  <rect class="eb" x="0" y="0" width="250" height="155" rx="4"/>
+  <rect class="eh" x="0" y="0" width="250" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="250" height="10"/>
+  <rect class="ebr" x="0" y="0" width="250" height="155" rx="4"/>
+  <text class="tt" x="125" y="20" text-anchor="middle">LES_LILAS</text>
+  <line class="div" x1="0" y1="30" x2="250" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_ville</text>
+  <text class="ta"  x="10" y="63">nom : Les Lilas</text>
+  <text class="ta"  x="10" y="79">cp : 93260</text>
+  <text class="ta"  x="10" y="95">nb_habitants : 23 262</text>
+  <text class="ta"  x="10" y="111">superficie_km2 : 1,3</text>
+  <text class="ta"  x="10" y="127">intercommunalite : Est Ensemble</text>
+  <text class="ta"  x="10" y="143">devise</text>
+</g>
+
+<!-- EQUIPEMENT_CULTUREL -->
+<g transform="translate(328,75)">
+  <rect class="eb" x="0" y="0" width="270" height="185" rx="4"/>
+  <rect class="eh" x="0" y="0" width="270" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="270" height="10"/>
+  <rect class="ebr" x="0" y="0" width="270" height="185" rx="4"/>
+  <text class="tt" x="135" y="20" text-anchor="middle">EQUIPEMENT_CULTUREL</text>
+  <line class="div" x1="0" y1="30" x2="270" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_equipement</text>
+  <text class="tfk" x="10" y="63">FK id_quartier</text>
+  <text class="ta"  x="10" y="79">nom</text>
+  <text class="ta"  x="10" y="95">type</text>
+  <text class="ta"  x="10" y="111">annee_creation</text>
+  <text class="ta"  x="10" y="127">horaires_ouverture</text>
+  <text class="ta"  x="10" y="143">capacite</text>
+  <text class="ta"  x="10" y="159">gratuit</text>
+  <text class="ta"  x="10" y="175">gestionnaire</text>
+</g>
+
+<!-- PROGRAMMATION -->
+<g transform="translate(658,75)">
+  <rect class="eb" x="0" y="0" width="260" height="170" rx="4"/>
+  <rect class="eh" x="0" y="0" width="260" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="260" height="10"/>
+  <rect class="ebr" x="0" y="0" width="260" height="170" rx="4"/>
+  <text class="tt" x="130" y="20" text-anchor="middle">PROGRAMMATION</text>
+  <line class="div" x1="0" y1="30" x2="260" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_programmation</text>
+  <text class="tfk" x="10" y="63">FK id_equipement</text>
+  <text class="ta"  x="10" y="79">saison</text>
+  <text class="ta"  x="10" y="95">date_debut</text>
+  <text class="ta"  x="10" y="111">date_fin</text>
+  <text class="ta"  x="10" y="127">nb_representations</text>
+  <text class="ta"  x="10" y="143">thematique</text>
+  <text class="ta"  x="10" y="159">nb_seances_cinema</text>
+</g>
+
+<!-- SPECTACLE -->
+<g transform="translate(978,75)">
+  <rect class="eb" x="0" y="0" width="250" height="185" rx="4"/>
+  <rect class="eh" x="0" y="0" width="250" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="250" height="10"/>
+  <rect class="ebr" x="0" y="0" width="250" height="185" rx="4"/>
+  <text class="tt" x="125" y="20" text-anchor="middle">SPECTACLE</text>
+  <line class="div" x1="0" y1="30" x2="250" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_spectacle</text>
+  <text class="ta"  x="10" y="63">titre</text>
+  <text class="ta"  x="10" y="79">discipline</text>
+  <text class="ta"  x="10" y="95">duree_min</text>
+  <text class="ta"  x="10" y="111">public_cible</text>
+  <text class="ta"  x="10" y="127">parite_genre</text>
+  <text class="ta"  x="10" y="143">type</text>
+  <text class="ta"  x="10" y="159">saison_scolaire</text>
+  <text class="ta"  x="10" y="175">gratuit</text>
+</g>
+
+<!-- ════════ RANGEE 2 y=335 ════════ -->
+
+<!-- QUARTIER -->
+<g transform="translate(18,335)">
+  <rect class="eb" x="0" y="0" width="250" height="150" rx="4"/>
+  <rect class="eh" x="0" y="0" width="250" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="250" height="10"/>
+  <rect class="ebr" x="0" y="0" width="250" height="150" rx="4"/>
+  <text class="tt" x="125" y="20" text-anchor="middle">QUARTIER</text>
+  <line class="div" x1="0" y1="30" x2="250" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_quartier</text>
+  <text class="tfk" x="10" y="63">FK id_ville</text>
+  <text class="ta"  x="10" y="79">nom</text>
+  <text class="ta"  x="10" y="95">politique_ville</text>
+  <text class="ta"  x="10" y="111">nb_habitants</text>
+  <text class="ta"  x="10" y="127">revenu_median</text>
+  <text class="ta"  x="10" y="143">centre_culturel</text>
+</g>
+
+<!-- EXPOSITION -->
+<g transform="translate(328,335)">
+  <rect class="eb" x="0" y="0" width="270" height="170" rx="4"/>
+  <rect class="eh" x="0" y="0" width="270" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="270" height="10"/>
+  <rect class="ebr" x="0" y="0" width="270" height="170" rx="4"/>
+  <text class="tt" x="135" y="20" text-anchor="middle">EXPOSITION</text>
+  <line class="div" x1="0" y1="30" x2="270" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_exposition</text>
+  <text class="tfk" x="10" y="63">FK id_equipement</text>
+  <text class="ta"  x="10" y="79">titre</text>
+  <text class="ta"  x="10" y="95">theme</text>
+  <text class="ta"  x="10" y="111">date_debut</text>
+  <text class="ta"  x="10" y="127">date_fin</text>
+  <text class="ta"  x="10" y="143">disciplines_presentees</text>
+  <text class="ta"  x="10" y="159">nb_visiteurs</text>
+</g>
+
+<!-- EVENEMENT -->
+<g transform="translate(658,335)">
+  <rect class="eb" x="0" y="0" width="260" height="170" rx="4"/>
+  <rect class="eh" x="0" y="0" width="260" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="260" height="10"/>
+  <rect class="ebr" x="0" y="0" width="260" height="170" rx="4"/>
+  <text class="tt" x="130" y="20" text-anchor="middle">EVENEMENT</text>
+  <line class="div" x1="0" y1="30" x2="260" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_evenement</text>
+  <text class="tfk" x="10" y="63">FK id_equipement</text>
+  <text class="ta"  x="10" y="79">nom</text>
+  <text class="ta"  x="10" y="95">type</text>
+  <text class="ta"  x="10" y="111">date_debut</text>
+  <text class="ta"  x="10" y="127">duree_jours</text>
+  <text class="ta"  x="10" y="143">nb_participants</text>
+  <text class="ta"  x="10" y="159">lieu</text>
+</g>
+
+<!-- COURS_ATELIER -->
+<g transform="translate(978,335)">
+  <rect class="eb" x="0" y="0" width="250" height="170" rx="4"/>
+  <rect class="eh" x="0" y="0" width="250" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="250" height="10"/>
+  <rect class="ebr" x="0" y="0" width="250" height="170" rx="4"/>
+  <text class="tt" x="125" y="20" text-anchor="middle">COURS_ATELIER</text>
+  <line class="div" x1="0" y1="30" x2="250" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_cours</text>
+  <text class="tfk" x="10" y="63">FK id_equipement</text>
+  <text class="ta"  x="10" y="79">discipline</text>
+  <text class="ta"  x="10" y="95">niveau</text>
+  <text class="ta"  x="10" y="111">nb_h_semaine</text>
+  <text class="ta"  x="10" y="127">nb_inscrits</text>
+  <text class="ta"  x="10" y="143">type_public</text>
+  <text class="ta"  x="10" y="159">tarif</text>
+</g>
+
+<!-- ════════ RANGEE 3 y=565 ════════ -->
+
+<!-- MAIRIE -->
+<g transform="translate(18,565)">
+  <rect class="eb"  x="0" y="0" width="250" height="180" rx="4"/>
+  <rect class="eh3" x="0" y="0" width="250" height="30"  rx="4"/>
+  <rect style="fill:#e11d48" x="0" y="20" width="250" height="10"/>
+  <rect class="ebr3" x="0" y="0" width="250" height="180" rx="4"/>
+  <text class="tt3" x="125" y="20" text-anchor="middle">MAIRIE</text>
+  <line class="div3" x1="0" y1="30" x2="250" y2="30"/>
+  <text class="tpk3" x="10" y="47"># id_mairie</text>
+  <text class="tfk"  x="10" y="63">FK id_ville</text>
+  <text class="ta"   x="10" y="79">adresse : 96 rue de Paris</text>
+  <text class="ta"   x="10" y="95">maire</text>
+  <text class="ta"   x="10" y="111">annee_construction : 1884</text>
+  <text class="ta"   x="10" y="127">budget_culture</text>
+  <text class="ta"   x="10" y="143">nb_directions</text>
+  <text class="ta"   x="10" y="159">horaires</text>
+  <text class="ta"   x="10" y="175">tel : 01 43 62 82 02</text>
+</g>
+
+<!-- PARTENAIRE -->
+<g transform="translate(328,565)">
+  <rect class="eb" x="0" y="0" width="270" height="155" rx="4"/>
+  <rect class="eh" x="0" y="0" width="270" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="270" height="10"/>
+  <rect class="ebr" x="0" y="0" width="270" height="155" rx="4"/>
+  <text class="tt" x="135" y="20" text-anchor="middle">PARTENAIRE</text>
+  <line class="div" x1="0" y1="30" x2="270" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_partenaire</text>
+  <text class="tfk" x="10" y="63">FK id_mairie</text>
+  <text class="ta"  x="10" y="79">nom</text>
+  <text class="ta"  x="10" y="95">type</text>
+  <text class="ta"  x="10" y="111">niveau</text>
+  <text class="ta"  x="10" y="127">type_soutien</text>
+  <text class="ta"  x="10" y="143">montant_annuel</text>
+</g>
+
+<!-- PUBLIC -->
+<g transform="translate(658,565)">
+  <rect class="eb" x="0" y="0" width="260" height="155" rx="4"/>
+  <rect class="eh" x="0" y="0" width="260" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="260" height="10"/>
+  <rect class="ebr" x="0" y="0" width="260" height="155" rx="4"/>
+  <text class="tt" x="130" y="20" text-anchor="middle">PUBLIC</text>
+  <line class="div" x1="0" y1="30" x2="260" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_public</text>
+  <text class="ta"  x="10" y="63">categorie</text>
+  <text class="ta"  x="10" y="79">tranche_age</text>
+  <text class="ta"  x="10" y="95">etablissement</text>
+  <text class="ta"  x="10" y="111">ville_origine</text>
+  <text class="ta"  x="10" y="127">nb_personnes</text>
+  <text class="ta"  x="10" y="143">mode_decouverte</text>
+</g>
+
+<!-- DISPOSITIF_EAC -->
+<g transform="translate(978,565)">
+  <rect class="eb" x="0" y="0" width="250" height="170" rx="4"/>
+  <rect class="eh" x="0" y="0" width="250" height="30"  rx="4"/>
+  <rect style="fill:#7c3aed" x="0" y="20" width="250" height="10"/>
+  <rect class="ebr" x="0" y="0" width="250" height="170" rx="4"/>
+  <text class="tt" x="125" y="20" text-anchor="middle">DISPOSITIF_EAC</text>
+  <line class="div" x1="0" y1="30" x2="250" y2="30"/>
+  <text class="tpk" x="10" y="47"># id_dispositif</text>
+  <text class="tfk" x="10" y="63">FK id_mairie</text>
+  <text class="ta"  x="10" y="79">nom</text>
+  <text class="ta"  x="10" y="95">type</text>
+  <text class="ta"  x="10" y="111">tranche_age_cible</text>
+  <text class="ta"  x="10" y="127">nb_classes</text>
+  <text class="ta"  x="10" y="143">pilote</text>
+  <text class="ta"  x="10" y="159">annee_scolaire</text>
+</g>
+
+<!-- ════════ ENTITES ISOLEES y=790 ════════ -->
+
+<!-- ARTISTE_COMPAGNIE -->
+<g transform="translate(1280,790)">
+  <rect class="eb2" x="0" y="0" width="185" height="165" rx="4"/>
+  <rect class="eh2" x="0" y="0" width="185" height="30"  rx="4"/>
+  <rect style="fill:#3b82f6" x="0" y="20" width="185" height="10"/>
+  <rect class="ebr2" x="0" y="0" width="185" height="165" rx="4"/>
+  <text class="tt2" x="92" y="20" text-anchor="middle">ARTISTE_COMP.</text>
+  <line class="div2" x1="0" y1="30" x2="185" y2="30"/>
+  <text class="tpk2" x="10" y="47"># id_artiste</text>
+  <text class="ta"   x="10" y="63">nom</text>
+  <text class="ta"   x="10" y="79">type</text>
+  <text class="ta"   x="10" y="95">discipline</text>
+  <text class="ta"   x="10" y="111">ville_base</text>
+  <text class="ta"   x="10" y="127">resident_lilas</text>
+  <text class="ta"   x="10" y="143">contact</text>
+  <text class="ta"   x="10" y="159">site_web</text>
+</g>
+
+<!-- ENSEIGNANT -->
+<g transform="translate(1483,790)">
+  <rect class="eb2" x="0" y="0" width="185" height="165" rx="4"/>
+  <rect class="eh2" x="0" y="0" width="185" height="30"  rx="4"/>
+  <rect style="fill:#3b82f6" x="0" y="20" width="185" height="10"/>
+  <rect class="ebr2" x="0" y="0" width="185" height="165" rx="4"/>
+  <text class="tt2" x="92" y="20" text-anchor="middle">ENSEIGNANT</text>
+  <line class="div2" x1="0" y1="30" x2="185" y2="30"/>
+  <text class="tpk2" x="10" y="47"># id_enseignant</text>
+  <text class="ta"   x="10" y="63">nom</text>
+  <text class="ta"   x="10" y="79">prenom</text>
+  <text class="ta"   x="10" y="95">discipline</text>
+  <text class="ta"   x="10" y="111">statut</text>
+  <text class="ta"   x="10" y="127">etablissement</text>
+  <text class="ta"   x="10" y="143">nb_heures</text>
+  <text class="ta"   x="10" y="159">contact</text>
+</g>
+
+<!-- ASSOCIATION_LOCALE -->
+<g transform="translate(1280,970)">
+  <rect class="eb2" x="0" y="0" width="185" height="155" rx="4"/>
+  <rect class="eh2" x="0" y="0" width="185" height="30"  rx="4"/>
+  <rect style="fill:#3b82f6" x="0" y="20" width="185" height="10"/>
+  <rect class="ebr2" x="0" y="0" width="185" height="155" rx="4"/>
+  <text class="tt2" x="92" y="20" text-anchor="middle">ASSOC. LOCALE</text>
+  <line class="div2" x1="0" y1="30" x2="185" y2="30"/>
+  <text class="tpk2" x="10" y="47"># id_association</text>
+  <text class="ta"   x="10" y="63">nom</text>
+  <text class="ta"   x="10" y="79">domaine</text>
+  <text class="ta"   x="10" y="95">subvention</text>
+  <text class="ta"   x="10" y="111">nb_adherents</text>
+  <text class="ta"   x="10" y="127">type</text>
+  <text class="ta"   x="10" y="143">contact</text>
+</g>
+
+<!-- PROJET_TERRITOIRE -->
+<g transform="translate(1483,970)">
+  <rect class="eb2" x="0" y="0" width="185" height="155" rx="4"/>
+  <rect class="eh2" x="0" y="0" width="185" height="30"  rx="4"/>
+  <rect style="fill:#3b82f6" x="0" y="20" width="185" height="10"/>
+  <rect class="ebr2" x="0" y="0" width="185" height="155" rx="4"/>
+  <text class="tt2" x="92" y="20" text-anchor="middle">PROJET_TERRIT.</text>
+  <line class="div2" x1="0" y1="30" x2="185" y2="30"/>
+  <text class="tpk2" x="10" y="47"># id_projet</text>
+  <text class="tfk"  x="10" y="63">FK id_quartier</text>
+  <text class="tfk"  x="10" y="79">FK id_mairie</text>
+  <text class="ta"   x="10" y="95">nom</text>
+  <text class="ta"   x="10" y="111">type</text>
+  <text class="ta"   x="10" y="127">statut</text>
+  <text class="ta"   x="10" y="143">horizon_annee</text>
+</g>
+
+<!-- ════════ ASSOCIATIONS ════════ -->
+
+<!-- A1 POSSEDE LES_LILAS -> QUARTIER -->
+<polygon class="ad" points="143,255 165,273 143,291 121,273"/>
+<text class="al" x="143" y="276" text-anchor="middle">POSSEDE</text>
+<line class="lp" x1="143" y1="230" x2="143" y2="255"/>
+<line class="lp" x1="143" y1="291" x2="143" y2="335"/>
+<text class="card" x="149" y="248">1,1</text>
+<text class="card" x="149" y="330">1,n</text>
+
+<!-- A2 ADMINISTRE MAIRIE -> LES_LILAS côté gauche -->
+<line class="lr" x1="18"  y1="655" x2="6"   y2="655"/>
+<line class="lr" x1="6"   y1="655" x2="6"   y2="152"/>
+<line class="lr" x1="6"   y1="152" x2="18"  y2="152"/>
+<text style="font-family:'Outfit';font-size:8px;fill:#e11d48;font-weight:700;letter-spacing:0.08em;text-transform:uppercase" x="10" y="408" transform="rotate(-90,10,408)">ADMINISTRE</text>
+<text class="card" x="10" y="567">1,1</text>
+<text class="card" x="10" y="162">1,1</text>
+
+<!-- A3 SITUE QUARTIER -> EQUIP -->
+<polygon class="ad" points="288,415 308,433 288,451 268,433"/>
+<text class="al" x="288" y="436" text-anchor="middle" font-size="7.5">SITUE</text>
+<line class="lp" x1="268" y1="433" x2="268" y2="433"/>
+<line class="lp" x1="250" y1="433" x2="268" y2="433"/>
+<line class="lp" x1="308" y1="433" x2="328" y2="433"/>
+<text class="card" x="233" y="429">0,n</text>
+<text class="card" x="312" y="429">1,1</text>
+
+<!-- A4 PROPOSE EQUIP -> PROG -->
+<polygon class="ad" points="614,162 634,145 654,162 634,179"/>
+<text class="al" x="634" y="165" text-anchor="middle" font-size="7.5">PROPOSE</text>
+<line class="lp" x1="598" y1="162" x2="614" y2="162"/>
+<line class="lp" x1="654" y1="162" x2="658" y2="162"/>
+<text class="card" x="574" y="158">1,1</text>
+<text class="card" x="658" y="158">1,n</text>
+
+<!-- A5 CONTIENT PROG -> SPECTACLE -->
+<polygon class="ad" points="916,162 936,145 956,162 936,179"/>
+<text class="al" x="936" y="165" text-anchor="middle" font-size="7.5">CONTIENT</text>
+<line class="lp" x1="918" y1="162" x2="916" y2="162"/>
+<line class="lp" x1="956" y1="162" x2="978" y2="162"/>
+<text class="card" x="895" y="158">1,n</text>
+<text class="card" x="958" y="158">1,n</text>
+
+<!-- A6 ACCUEILLE EQUIP -> EXPO vertical -->
+<polygon class="ad" points="463,272 483,290 463,308 443,290"/>
+<text class="al" x="463" y="293" text-anchor="middle" font-size="7">ACCUEILLE</text>
+<line class="lp" x1="463" y1="260" x2="463" y2="272"/>
+<line class="lp" x1="463" y1="308" x2="463" y2="335"/>
+<text class="card" x="469" y="265">1,1</text>
+<text class="card" x="469" y="333">0,n</text>
+
+<!-- A7 ORGANISE EQUIP -> EVENEMENT -->
+<line class="ld2" x1="598" y1="200" x2="598" y2="272"/>
+<line class="ld2" x1="598" y1="272" x2="788" y2="272"/>
+<line class="ld2" x1="788" y1="272" x2="788" y2="335"/>
+<text class="slbl" x="648" y="266">organise</text>
+<text class="card" x="602" y="270">1,1</text>
+<text class="card" x="792" y="333">0,n</text>
+
+<!-- A8 DISPENSE EQUIP -> COURS vertical -->
+<line class="ld2" x1="1103" y1="260" x2="1103" y2="335"/>
+<text class="slbl" x="1108" y="302">dispense</text>
+<text class="card" x="1108" y="265">1,1</text>
+<text class="card" x="1108" y="333">0,n</text>
+
+<!-- A9 FREQUENTE EVENEMENT -> PUBLIC vertical -->
+<polygon class="ad" points="788,518 808,536 788,554 768,536"/>
+<text class="al" x="788" y="539" text-anchor="middle" font-size="7">FREQUENTE</text>
+<line class="lp" x1="788" y1="505" x2="788" y2="518"/>
+<line class="lp" x1="788" y1="554" x2="788" y2="565"/>
+<text class="card" x="794" y="512">0,n</text>
+<text class="card" x="794" y="563">0,n</text>
+
+<!-- A10 PILOTE MAIRIE -> EAC -->
+<line class="lr" x1="268" y1="655" x2="978" y2="655"/>
+<text style="font-family:'Outfit';font-size:8px;fill:#e11d48;font-weight:700;letter-spacing:0.06em;text-transform:uppercase" x="580" y="648" text-anchor="middle">PILOTE</text>
+<text class="card" x="272" y="651">1,1</text>
+<text class="card" x="956" y="651">0,n</text>
+
+<!-- A11 VISITE PUBLIC -> EXPO -->
+<line class="ld2" x1="658" y1="637" x2="535" y2="637"/>
+<line class="ld2" x1="535" y1="637" x2="535" y2="505"/>
+<text class="slbl" x="540" y="575">visite</text>
+<text class="card" x="538" y="510">0,n</text>
+<text class="card" x="540" y="634">0,n</text>
+
+<!-- A12 S_INSCRIT PUBLIC -> COURS -->
+<line class="ld2" x1="918" y1="637" x2="1103" y2="637"/>
+<line class="ld2" x1="1103" y1="637" x2="1103" y2="505"/>
+<text class="slbl" x="990" y="631">s inscrit</text>
+<text class="card" x="921" y="633">0,n</text>
+<text class="card" x="1108" y="510">0,n</text>
+
+<!-- PIED DE PAGE -->
+<text style="font-family:'Outfit';font-size:10px;fill:#c4b5fd;text-anchor:middle" x="850" y="1148">MCD Merise — Les Lilas (93260) — Direction de l'Action Culturelle — Est Ensemble</text>
+<g transform="translate(836,1143) scale(0.38)">
+  <ellipse cx="0" cy="-13" rx="5" ry="8" fill="#ddd6fe" transform="rotate(0)"/>
+  <ellipse cx="0" cy="-13" rx="5" ry="8" fill="#ddd6fe" transform="rotate(60)"/>
+  <ellipse cx="0" cy="-13" rx="5" ry="8" fill="#ddd6fe" transform="rotate(120)"/>
+  <ellipse cx="0" cy="-13" rx="5" ry="8" fill="#ddd6fe" transform="rotate(180)"/>
+  <ellipse cx="0" cy="-13" rx="5" ry="8" fill="#ddd6fe" transform="rotate(240)"/>
+  <ellipse cx="0" cy="-13" rx="5" ry="8" fill="#ddd6fe" transform="rotate(300)"/>
+  <circle cx="0" cy="0" r="4" fill="#e9d5ff"/>
+</g>
+
+</svg>
+</div>
+</body>
+</html>
